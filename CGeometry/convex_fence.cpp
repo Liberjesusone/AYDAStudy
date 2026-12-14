@@ -67,51 +67,51 @@ int main()
         return (p1.x != p2.x ? p1.x < p2.x : p1.y < p2.y);
     });
 
-    vector<coord> new_dots;
+    vector<coord> fence;
     stack<coord> dots_stack;
-    new_dots.push_back(dots[0]);
-    new_dots.push_back(dots[1]);
+    fence.push_back(dots[0]);
+    fence.push_back(dots[1]);
     
     for (ll i = 2; i <= dots.size() - 1; ++i)
     {
-        new_dots.push_back(dots[i]);
+        fence.push_back(dots[i]);
 
-        if (new_dots.size() <= 2) continue;
+        if (fence.size() <= 2) continue;
         
         // the determinant of the last 3 elements (ABC) should be always > 0
-        ll j = new_dots.size() -1;  // new_dots_indx
+        ll j = fence.size() -1;  // new_dots_indx
 
-        double curr_det = det(new_dots[j-2], new_dots[j-1], new_dots[j]); 
+        double curr_det = det(fence[j-2], fence[j-1], fence[j]); 
         if (curr_det < 0) // we must pop the in between dot (B) because it causes a concavity
         {
-            dots_stack.push(std::move(*(new_dots.end()-2))); // We save in the stack the eleminated one (B) 
-            new_dots.pop_back(); new_dots.pop_back();           // We pop B and C 
+            dots_stack.push(std::move(*(fence.end()-2))); // We save in the stack the eleminated one (B) 
+            fence.pop_back(); fence.pop_back();           // We pop B and C 
             --i;                                                // We rest i to push_back C and test it again
         } 
     }
     while (!dots_stack.empty())
     {
         auto dot = dots_stack.top();     dots_stack.pop();
-        new_dots.push_back(dot);
+        fence.push_back(dot);
 
-        if (new_dots.size() <= 2) continue;
+        if (fence.size() <= 2) continue;
 
-        ll j = new_dots.size() -1;  // new_dots_indx
+        ll j = fence.size() -1;  // new_dots_indx
 
-        double curr_det = det(new_dots[j-2], new_dots[j-1], new_dots[j]); 
+        double curr_det = det(fence[j-2], fence[j-1], fence[j]); 
         if (curr_det < 0) // we must pop the in between dot (B) because it causes a concavity
         {
-            dots_stack.push(std::move(new_dots.back()));     // We save in the stack (C) to insert it again 
-            new_dots.pop_back(); new_dots.pop_back();           // We pop B and C 
+            dots_stack.push(std::move(fence.back()));     // We save in the stack (C) to insert it again 
+            fence.pop_back(); fence.pop_back();           // We pop B and C    B will not be part of the fence 
         } 
     }
 
-    for (auto cor : new_dots)
+    for (auto cor : fence)
     {
         cout << "Dot (" << cor.x << ", " << cor.y << ")" << endl;
     }
 
-    is_convex(new_dots);
+    is_convex(fence);
 
     return 0;
 }

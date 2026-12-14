@@ -80,9 +80,9 @@ int main()
         coord(1,2.9)
     };
 
-    vector<coord> new_dots;
+    vector<coord> dots_copy;
     vector<Triangle> triangles;
-    for (auto& dot : dots) new_dots.push_back(coord(dot.x, dot.y)); // we make a copy 
+    for (auto& dot : dots) dots_copy.push_back(coord(dot.x, dot.y)); // we make a copy 
 
     // returns true is the given triangle is empty, false is there's at least one dot in it or its borders
     auto is_empty = [](Triangle& _triangle, vector<coord>& _dots) -> bool
@@ -95,21 +95,25 @@ int main()
         return true;
     };
 
-    for (ll i = 0; new_dots.size() >= 4; i = (i+1) % (new_dots.size()-2))
+    while (dots_copy.size() >= 4) // we iterate in circles till we empty the list
     {
-        Triangle triangle = Triangle(new_dots[i], new_dots[i+1], new_dots[i+2]);
-
-        // is a valid triangle
-        auto deter = det(new_dots[i], new_dots[i+1], new_dots[i+2]); 
-        if (deter > 0 && is_empty(triangle, new_dots))
+        for (ll i = 0; dots_copy.size() >= 4 && i < dots_copy.size() - 2; ++i)
         {
-            triangles.push_back(triangle);    // add the tri A-B-C and delete B dot
-            new_dots.erase(new_dots.begin() + i + 1);
+            Triangle triangle = Triangle(dots_copy[i], dots_copy[i+1], dots_copy[i+2]);
+    
+            // is a valid triangle
+            auto deter = det(dots_copy[i], dots_copy[i+1], dots_copy[i+2]); 
+            if (deter > 0 && is_empty(triangle, dots_copy))
+            {
+                triangles.push_back(triangle);    // add the tri A-B-C and delete B dot
+                dots_copy.erase(dots_copy.begin() + i + 1);
+            }
+            else if (deter == 0)  // then dot B is collinear so must be not consider 
+                dots_copy.erase(dots_copy.begin() + i + 1);
         }
-        else if (deter == 0)  // then dot B is collinear so must be not consider 
-            new_dots.erase(new_dots.begin() + i + 1);
+
     }
-    triangles.push_back(Triangle(new_dots[0], new_dots[1], new_dots[2]));
+    triangles.push_back(Triangle(dots_copy[0], dots_copy[1], dots_copy[2])); // we insert the last triangle
 
     cout << "{" << endl;
     ll n = triangles.size();

@@ -1,0 +1,14 @@
+CompileFlags:
+    Add:
+      # from the Makefile
+      - -std=c++17
+      - -DDEBUG
+      - -Wall
+      - -Wextra
+      - -I/mnt/c/Users/liber/OneDrive/Documentos/GitHub/AYDAStudy/GeomGame
+      - -I/mnt/c/Users/liber/OneDrive/Documentos/GitHub/AYDAStudy/GeomGame/lib
+      # what GeomTest.cpp includes before Geom.hpp
+      - -include
+      - bits/stdc++.h
+      - -include
+      - /mnt/c/Users/liber/OneDrive/Documentos/GitHub/AYDAStudy/GeomGame/Definitions.hpp

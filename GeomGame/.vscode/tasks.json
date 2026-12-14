@@ -1,0 +1,47 @@
+{
+  // Tasks = commands that VS Code runs for you (Ctrl+Shift+B, or before F5 with preLaunchTask)
+  // They run in the terminal of this window, so with VS Code connected to WSL they run in Ubuntu
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // DEBUG build: uses the FLAGS of the Makefile as they are (-g -O0 -DDEBUG)
+      // -B = rebuild always, because the Makefile doesn't list Geom.hpp as a dependency
+      "label": "build debug",
+      "type": "shell",
+      "command": "make -B",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      // reads the errors of g++ and shows them in the Problems panel, clickable
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": ["relative", "${workspaceFolder}"]
+      }
+    },
+    {
+      // RELEASE build: replaces FLAGS from the command line, a variable given to make
+      // this way wins over the one written in the Makefile
+      // -O2 = optimize, -DNDEBUG = turns off assert(), no -g = no debug info, no DEBUG = LOG() prints nothing
+      "label": "build release",
+      "type": "shell",
+      "command": "make -B FLAGS=\"-O2 -DNDEBUG -Wall -Wextra\"",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": ["relative", "${workspaceFolder}"]
+      }
+    },
+    {
+      // compiles (debug) and runs the tests in the terminal, without the debugger
+      "label": "run tests",
+      "type": "shell",
+      "command": "make -B run",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": ["relative", "${workspaceFolder}"]
+      }
+    }
+  ]
+}

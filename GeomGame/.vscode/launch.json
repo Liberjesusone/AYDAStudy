@@ -1,0 +1,26 @@
+{
+  // F5 = run this configuration: first the preLaunchTask (compile), then open the program with gdb
+  // Made for VS Code connected to WSL (bottom left says "WSL: Ubuntu")
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug GeomTest (gdb)",
+      "type": "cppdbg",                         // the debugger of the C/C++ extension (cpptools)
+      "request": "launch",                      // start the program (attach = connect to one already running)
+      "program": "${workspaceFolder}/GeomTest", // the executable the Makefile creates (-o GeomTest)
+      "args": [],                               // arguments for main(argc, argv), GeomTest doesn't use any
+      "cwd": "${workspaceFolder}",              // folder where the program runs (relative paths start here)
+      "stopAtEntry": false,                     // true = stop at the first line of main
+      "externalConsole": false,                 // the output (cout) goes to the terminal of VS Code
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",         // the gdb of Ubuntu
+      "setupCommands": [
+        // shows vector, list, string... as readable values in the Variables panel
+        { "text": "-enable-pretty-printing", "ignoreFailures": true },
+        // Ubuntu's gdb asks "Enable debuginfod?" at the start, that question can freeze VS Code
+        { "text": "set debuginfod enabled off", "ignoreFailures": true }
+      ],
+      "preLaunchTask": "build debug"            // label of the task in tasks.json, it MUST be a debug build (-g)
+    }
+  ]
+}
